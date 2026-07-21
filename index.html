@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renu Prasad Sugasi</title>
+<meta name="description" content="Renu Prasad Sugasi — MBA candidate at UT Austin McCombs, Summer Associate at BCG Dallas.">
+<style>
+  :root {
+    --navy: #1f3a5f;
+    --navy-dark: #16293f;
+    --accent: #b0722a;
+    --text: #2b2b2b;
+    --muted: #666;
+    --band: #f4f6f9;
+    --line: #dfe4ea;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 17px;
+    overflow-wrap: break-word;
+  }
+  img { max-width: 100%; }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  a { color: var(--navy); }
+  a:hover { color: var(--accent); }
+
+  /* header */
+  header { background: var(--navy); color: #fff; }
+  header .container {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 6px 16px; padding-top: 16px; padding-bottom: 16px;
+  }
+  header .name { font-weight: 600; font-size: 17px; color: #fff; text-decoration: none; }
+  header nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  header nav a {
+    font-size: 15px; text-decoration: none; color: #cdd8e6;
+    padding: 4px 0;
+  }
+  header nav a:hover { color: #fff; text-decoration: underline; }
+
+  /* intro */
+  .intro { background: var(--band); border-bottom: 1px solid var(--line); }
+  .intro .container {
+    display: flex; gap: 36px; align-items: center;
+    padding-top: 48px; padding-bottom: 44px;
+  }
+  .intro img {
+    width: 160px; height: 160px; border-radius: 50%;
+    object-fit: cover; flex-shrink: 0;
+    border: 4px solid #fff;
+    box-shadow: 0 2px 12px rgba(31,58,95,0.18);
+  }
+  .intro h1 { font-size: clamp(26px, 5vw, 32px); margin-bottom: 6px; color: var(--navy-dark); }
+  .intro .tagline { color: var(--muted); margin-bottom: 14px; font-size: 16px; }
+  .intro .tagline strong { color: var(--accent); font-weight: 600; }
+  .pills { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills span {
+    background: #fff; border: 1px solid var(--line); border-radius: 20px;
+    padding: 4px 13px; font-size: 13.5px; color: var(--navy-dark);
+  }
+  @media (max-width: 620px) {
+    .intro .container { flex-direction: column; text-align: left; align-items: flex-start; gap: 24px; padding-top: 36px; padding-bottom: 36px; }
+    .intro img { width: 120px; height: 120px; }
+  }
+
+  /* sections */
+  section { padding: 44px 0 10px; }
+  section:last-of-type { padding-bottom: 44px; }
+  h2 {
+    font-size: 21px; color: var(--navy-dark);
+    margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  h2::after { content: ""; flex: 1; height: 3px; background: linear-gradient(to right, var(--navy) 0 36px, var(--line) 36px); border-radius: 2px; }
+  .section-note { color: var(--muted); font-size: 15px; margin: -12px 0 22px; }
+
+  /* timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--line);
+  }
+  .entry { position: relative; padding-bottom: 30px; }
+  .entry:last-child { padding-bottom: 8px; }
+  .entry::before {
+    content: ""; position: absolute; left: -27px; top: 7px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--navy);
+  }
+  .entry.current::before { background: var(--accent); border-color: var(--accent); }
+  .entry .title { font-weight: 600; font-size: 17px; }
+  .entry .meta { color: var(--muted); font-size: 15px; margin-bottom: 5px; }
+  .entry p { font-size: 16px; color: #444; max-width: 60ch; }
+
+  /* project cards */
+  .projects { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 700px) { .projects { grid-template-columns: 1fr; } }
+  .project {
+    border: 1px solid var(--line); border-radius: 8px; padding: 18px;
+    border-top: 4px solid var(--navy);
+  }
+  .project h3 { font-size: 16px; color: var(--navy-dark); margin-bottom: 6px; }
+  .project p { font-size: 15px; color: #444; }
+
+  /* highlight box */
+  .highlight {
+    background: var(--navy); color: #e8edf4; border-radius: 10px;
+    padding: 26px 28px;
+  }
+  .highlight h3 { color: #fff; font-size: 18px; margin-bottom: 8px; }
+  .highlight > p { font-size: 16px; margin-bottom: 16px; }
+  .highlight ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+  @media (max-width: 560px) { .highlight ul { grid-template-columns: 1fr; } }
+  .highlight li { font-size: 15px; padding-left: 20px; position: relative; }
+  .highlight li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  /* involvement cards */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--band); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .card .what { font-weight: 600; font-size: 16px; color: var(--navy-dark); }
+  .card .where { color: var(--muted); font-size: 15px; }
+
+  /* publications */
+  .pub {
+    border-left: 4px solid var(--accent);
+    background: var(--band);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px; margin-bottom: 14px; font-size: 16px;
+  }
+  .pub .venue { color: var(--muted); }
+
+  /* contact */
+  .btn {
+    display: inline-block; margin-top: 6px;
+    background: var(--navy); color: #fff; text-decoration: none;
+    padding: 11px 22px; border-radius: 6px; font-size: 16px;
+  }
+  .btn:hover { background: var(--navy-dark); color: #fff; }
+
+  footer {
+    margin-top: 30px; background: var(--navy); color: #b9c6d6;
+    font-size: 14px;
+  }
+  footer .container { padding-top: 20px; padding-bottom: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="name" href="#top">Renu Prasad Sugasi</a>
+    <nav>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#involvement">Involvement</a>
+      <a href="#publications">Publications</a>
+      <a href="https://www.linkedin.com/in/renu-prasad">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<div class="intro" id="top">
+  <div class="container">
+    <img src="headshot.jpg" alt="Renu Prasad Sugasi">
+    <div>
+      <h1>Hi, I'm Renu.</h1>
+      <p class="tagline">MBA Candidate at UT Austin (McCombs) &middot; <strong>Summer Associate at BCG</strong></p>
+      <p>I'm an MBA student at the McCombs School of Business, Class of 2027, currently spending the summer at BCG's Dallas office, where I'll be returning after graduation. Before school, I spent five years in analytics consulting, working with CPG and retail companies on pricing and demand modeling. Outside of consulting, I build things with AI.</p>
+      <div class="pills">
+        <span>Pricing Analytics</span>
+        <span>Trade Promotion Optimization</span>
+        <span>Price-Elasticity Modeling</span>
+        <span>Demand Forecasting</span>
+        <span>GenAI Prototyping</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="entry current">
+        <div class="title">Boston Consulting Group</div>
+        <div class="meta">Summer Associate, Dallas &middot; Summer 2026</div>
+        <p>Returning to the Dallas office full-time after the MBA.</p>
+      </div>
+      <div class="entry">
+        <div class="title">McCombs School of Business, UT Austin</div>
+        <div class="meta">MBA Candidate &middot; 2025&ndash;2027 &middot; 3.81 GPA</div>
+        <p>Merit scholarship recipient and runner-up at the Gartner Case Competition 2025. Research assistant on a quantitative operations project and TA for finance and marketing courses.</p>
+      </div>
+      <div class="entry">
+        <div class="title">Thoucentric</div>
+        <div class="meta">Principal Consultant</div>
+        <p>Led promotion analytics work for CPG clients, including trade promotion optimization engagements, and partnered with Microsoft on an AI procurement copilot.</p>
+      </div>
+      <div class="entry">
+        <div class="title">Thorogood Associates</div>
+        <div class="meta">Data and AI Consultant</div>
+        <p>Delivered price-elasticity and demand modeling solutions for CPG and retail clients, progressing from developer to tech lead.</p>
+      </div>
+      <div class="entry">
+        <div class="title">National Institute of Technology Karnataka</div>
+        <div class="meta">B.Tech, Mechanical Engineering</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="section-note">I run local LLMs on a Mac mini M4 with Ollama and prototype with the Anthropic and Google Cloud APIs.</p>
+    <div class="projects">
+      <div class="project">
+        <h3>Procurement Copilot</h3>
+        <p>An AI copilot for procurement workflows, built for Microsoft.</p>
+      </div>
+      <div class="project">
+        <h3>Coffee Chat Simulator</h3>
+        <p>Lets MBA students rehearse networking conversations with an AI counterpart before the real thing.</p>
+      </div>
+      <div class="project">
+        <h3>Case Interview Bot</h3>
+        <p>An interactive bot for practicing consulting case interviews on demand.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="initiative">
+    <div class="highlight">
+      <h3>Career readiness at McCombs</h3>
+      <p>I co-lead an initiative to help incoming MBA students arrive recruiting-ready, built with support from the school's administration and Career Services. It has four pieces:</p>
+      <ul>
+        <li>A five-module pre-arrival course</li>
+        <li>An AI coffee chat simulator</li>
+        <li>A case practice bot</li>
+        <li>A resume library</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="involvement">
+    <h2>Involvement</h2>
+    <div class="cards">
+      <div class="card"><div class="what">President, 2026&ndash;27</div><div class="where">International MBA Student Association (IMBASA)</div></div>
+      <div class="card"><div class="what">VP of Finance</div><div class="where">Graduate Consulting Group</div></div>
+      <div class="card"><div class="what">Co-Chair</div><div class="where">UT India Conference 2027</div></div>
+      <div class="card"><div class="what">VP of Alumni Engagement</div><div class="where">Operations Bootcamp Fellows</div></div>
+      <div class="card"><div class="what">Fort&eacute; Fellow</div><div class="where">Fort&eacute; Foundation</div></div>
+      <div class="card"><div class="what">Co-Founder</div><div class="where">GeoSustain Association &mdash; community NGO, Bangalore</div></div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub">
+      A machine-learning approach for classifying Indian internet shoppers (with Ritanjali Majhi).<br>
+      <span class="venue"><em>Applied Marketing Analytics</em>, Vol. 7, No. 3, Winter 2022.</span>
+      <a href="https://www.ingentaconnect.com/contentone/hsp/ama/2022/00000007/00000003/art00009">Link</a>
+    </div>
+    <div class="pub">
+      Two co-authored quantitative research papers.<br>
+      <span class="venue"><em>Journal of Public Affairs</em> (Wiley), 2020.</span>
+      <a href="https://doi.org/10.1002/pa.2537">doi.org/10.1002/pa.2537</a>
+    </div>
+  </section>
+
+  <section id="beyond">
+    <h2>Beyond work</h2>
+    <p>When I'm not consulting or coding, I'm usually building out my home bar, working on my cooking, watching K-dramas, or playing Fire Emblem.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Get in touch</h2>
+    <p>The best way to reach me is on LinkedIn. Always happy to talk consulting, pricing analytics, or life at McCombs.</p>
+    <a class="btn" href="https://www.linkedin.com/in/renu-prasad">Connect on LinkedIn</a>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Renu Prasad Sugasi</span>
+    <span>Bangalore &middot; Austin &middot; Dallas</span>
+  </div>
+</footer>
+
+</body>
+</html>
